@@ -307,6 +307,10 @@ rex.action({
 				return
 			end
 			window = created.window_id
+			-- HACK: Wait briefly so the Rex app finishes syncing the new window before
+			-- the queued session.select runs (otherwise it drops window_id and stays on
+			-- the current tab). Remove this once Rex fixes the race.
+			run({ "sleep", "0.05" })
 		end
 		-- Making the tab active on the server doesn't move the app, so ask it to.
 		rex.client.queue("session.select", { session_id = ctx.session_id, window_id = window })
