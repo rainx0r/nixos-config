@@ -401,6 +401,9 @@ in
 
   home.file.".codex/themes/rainx0r.tmTheme".source = ./codex/themes/rainx0r.tmTheme;
   home.file.".claude/themes/rainx0r.json".source = ./claude/themes/rainx0r.json;
+  home.file.".agents/skills/hunk-review".source = "${config.programs.hunk.package}/skills/hunk-review";
+  home.file.".agents/skills/hunk-extensions".source = "${config.programs.hunk.package}/skills/hunk-extensions";
+  home.file.".claude/skills/hunk-extensions".source = "${config.programs.hunk.package}/skills/hunk-extensions";
   home.file.".gemini/antigravity-cli/keybindings.json".source = ./antigravity/keybindings.json;
   home.file.".gemini/antigravity-cli/title.sh" = {
     source = ./antigravity/title.sh;
