@@ -1,4 +1,5 @@
 theme = "rainx0r"
+agent_notes = true
 
 [themes.rainx0r]
 base = "github-dark-high-contrast"
