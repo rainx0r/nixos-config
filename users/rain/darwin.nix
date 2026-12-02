@@ -161,7 +161,7 @@
       "claude"
       "antigravity"
       "grok-bot"
-      "cursor"
+      "grok-build-app"
     ];
   };
 

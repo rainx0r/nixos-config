@@ -392,6 +392,7 @@ in
       source = ./ghostty;
       recursive = true;
     };
+    "hunk/config.toml".source = ./hunk/config.toml;
     "rex" = {
       source = ./rex;
       recursive = true;
