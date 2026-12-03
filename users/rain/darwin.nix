@@ -130,6 +130,7 @@
       "ghostty"
       "zotero"
       "figma"
+      "paper-design"
       "notion"
       "linear"
       "visual-studio-code"
