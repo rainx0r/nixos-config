@@ -28,12 +28,42 @@ local exec_env = {
 	}, ":"),
 }
 
-local function run(argv, cwd)
-	return rex.exec(argv, { cwd = cwd, env = exec_env, stderr = false })
+local function sh_quote(s)
+	return "'" .. tostring(s):gsub("'", "'\\''") .. "'"
 end
 
-local function tilde(path)
-	return home ~= "" and path:sub(1, #home) == home and "~" .. path:sub(#home + 1) or path
+local function remote_cmd(argv, cwd)
+	local parts = {}
+	for i, a in ipairs(argv) do
+		parts[i] = sh_quote(a)
+	end
+	local cmd = table.concat(parts, " ")
+	if cwd then
+		return "cd -- " .. sh_quote(cwd) .. " && " .. cmd
+	end
+	return cmd
+end
+
+local function run(argv, opts)
+	opts = opts or {}
+	local exec_opts = { env = exec_env }
+	if not opts.stderr then
+		exec_opts.stderr = false
+	end
+	if opts.host then
+		local cmd = opts.shell and argv or remote_cmd(argv, opts.cwd)
+		return rex.exec({ "ssh", "-o", "BatchMode=yes", "-o", "ConnectTimeout=5", "-T", "--", opts.host, cmd }, exec_opts)
+	end
+	exec_opts.cwd = opts.cwd
+	return rex.exec(argv, exec_opts)
+end
+
+local function tilde(path, target_home)
+	local h = target_home or home
+	if h ~= "" and (path == h or path:sub(1, #h + 1) == h .. "/") then
+		return "~" .. path:sub(#h + 1)
+	end
+	return path
 end
 
 local function pick(prompt)
@@ -47,8 +77,8 @@ end
 -- prefix g: projects ----------------------------------------------------------
 
 local project_roots = {
-	{ dir = home .. "/Repositories/github.com", depth = "2" },
-	{ dir = home .. "/Experiments", depth = "1" },
+	{ sub = "/Repositories/github.com", depth = "2" },
+	{ sub = "/Experiments", depth = "1" },
 }
 
 local function session_ids_by_label()
@@ -60,22 +90,51 @@ local function session_ids_by_label()
 	return by_label
 end
 
-local function project_items(open)
+local function project_items(open, host)
 	local items = {}
-	for _, root in ipairs(project_roots) do
-		local r = run({ "find", root.dir, "-mindepth", root.depth, "-maxdepth", root.depth, "-type", "d" })
-		for path in ((r and r.stdout) or ""):gmatch("[^\n]+") do
-			local name = path:match("[^/]+$")
-			items[#items + 1] = {
-				id = path,
-				-- owner/repo for GitHub checkouts, the folder name for experiments.
-				title = path:sub(#root.dir + 2),
-				subtitle = tilde(path),
-				icon = "folder",
-				detail = open[name] and "open" or nil,
-			}
+	local function add_item(path, root_dir, target_home)
+		local name = path:match("[^/]+$")
+		items[#items + 1] = {
+			id = path,
+			-- owner/repo for GitHub checkouts, the folder name for experiments.
+			title = path:sub(#root_dir + 2),
+			subtitle = tilde(path, target_home),
+			icon = "folder",
+			detail = open[name] and "open" or nil,
+		}
+	end
+
+	if not host then
+		for _, root in ipairs(project_roots) do
+			local root_dir = home .. root.sub
+			local r = run({ "find", root_dir, "-mindepth", root.depth, "-maxdepth", root.depth, "-type", "d" })
+			for path in ((r and r.stdout) or ""):gmatch("[^\n]+") do
+				add_item(path, root_dir, home)
+			end
+		end
+	else
+		local cmds = { 'printf "%s\\n" "$HOME"' }
+		for _, root in ipairs(project_roots) do
+			cmds[#cmds + 1] = 'find "$HOME"' .. sh_quote(root.sub) .. " -mindepth " .. root.depth .. " -maxdepth " .. root.depth .. " -type d 2>/dev/null"
+		end
+		cmds[#cmds + 1] = "true"
+		local r = run(table.concat(cmds, "; "), { host = host, shell = true })
+		local target_home
+		for line in ((r and r.stdout) or ""):gmatch("[^\n]+") do
+			if not target_home then
+				target_home = line
+			else
+				for _, root in ipairs(project_roots) do
+					local root_dir = target_home .. root.sub
+					if line:sub(1, #root_dir + 1) == root_dir .. "/" then
+						add_item(line, root_dir, target_home)
+						break
+					end
+				end
+			end
 		end
 	end
+
 	table.sort(items, function(a, b)
 		return a.title < b.title
 	end)
@@ -90,7 +149,7 @@ rex.action({
 		local dir = pick({
 			title = "Go to project",
 			placeholder = "Filter projects",
-			items = project_items(open),
+			items = project_items(open, ctx.server),
 		})
 		if dir == nil then
 			return
@@ -121,14 +180,18 @@ rex.bind("cmd+g", "sessionizer")
 -- Working directory of the focused pane's foreground program (the shell, or
 -- e.g. nvim), like tmux's pane_current_path. Rex's own `pwd` needs the shell
 -- to report its directory, which this zsh setup doesn't.
-local function focused_cwd(ctx)
+local function focused_process(ctx)
 	local p = ctx.block_id and rex.block.call(terminal, "process", { block_id = ctx.block_id })
-	return p and ((p.foreground and p.foreground.cwd) or (p.child and p.child.cwd)) or nil
+	if not p then
+		return nil, nil
+	end
+	local cwd = (p.foreground and p.foreground.cwd) or (p.child and p.child.cwd)
+	return cwd, p.home
 end
 
 -- `git worktree list --porcelain`, without bare entries, as { path, branch }.
-local function list_worktrees(cwd)
-	local r = cwd and run({ "git", "worktree", "list", "--porcelain" }, cwd)
+local function list_worktrees(cwd, host)
+	local r = cwd and run({ "git", "worktree", "list", "--porcelain" }, { cwd = cwd, host = host })
 	if not (r and r.ok) then
 		return nil
 	end
@@ -155,33 +218,38 @@ end
 
 -- "New worktree…": the last row of the worktree picker.
 local new_worktree_id = ":new-worktree" -- can't clash with a path
-local worktrees_root = home .. "/.worktrees"
 
 -- Ask for a branch, then add its worktree at ~/.worktrees/<project>/<branch>.
 -- Offers local and remote branches without a worktree yet; typing a name that
 -- isn't listed creates that branch from HEAD. Returns the new worktree's path.
-local function add_worktree(cwd, worktrees)
+local function add_worktree(cwd, worktrees, target_home, host)
 	local used = {}
 	for _, wt in ipairs(worktrees) do
 		used[wt.branch] = true
 	end
 
 	local items, seen, remote_branch, local_branch = {}, {}, {}, {}
-	local heads = run({ "git", "for-each-ref", "--format=%(refname:short)", "refs/heads" }, cwd)
-	for b in ((heads and heads.stdout) or ""):gmatch("[^\n]+") do
-		local_branch[b] = true
-		if not used[b] and not seen[b] then
-			seen[b] = true
-			items[#items + 1] = { id = b, icon = "branch" }
+	local refs = run({ "git", "for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes" }, { cwd = cwd, host = host })
+	local stdout = (refs and refs.stdout) or ""
+	for line in stdout:gmatch("[^\n]+") do
+		local b = line:match("^refs/heads/(.+)$")
+		if b then
+			local_branch[b] = true
+			if not used[b] and not seen[b] then
+				seen[b] = true
+				items[#items + 1] = { id = b, icon = "branch" }
+			end
 		end
 	end
-	local remotes = run({ "git", "for-each-ref", "--format=%(refname:short)", "refs/remotes" }, cwd)
-	for ref in ((remotes and remotes.stdout) or ""):gmatch("[^\n]+") do
-		local name = ref:match("^[^/]+/(.+)$")
-		if name and name ~= "HEAD" and not used[name] and not seen[name] then
-			seen[name] = true
-			remote_branch[ref] = name
-			items[#items + 1] = { id = ref, title = name, subtitle = ref, icon = "globe" }
+	for line in stdout:gmatch("[^\n]+") do
+		local short = line:match("^refs/remotes/(.+)$")
+		if short then
+			local name = short:match("^[^/]+/(.+)$")
+			if name and name ~= "HEAD" and not used[name] and not seen[name] then
+				seen[name] = true
+				remote_branch[short] = name
+				items[#items + 1] = { id = short, title = name, subtitle = short, icon = "globe" }
+			end
 		end
 	end
 
@@ -226,13 +294,14 @@ local function add_worktree(cwd, worktrees)
 	end
 
 	-- The main worktree comes first, and names the project.
+	local worktrees_root = (target_home or home) .. "/.worktrees"
 	local project = worktrees[1].path:match("[^/]+$")
 	local path = worktrees_root .. "/" .. project .. "/" .. branch:gsub("/", "-")
 	local argv = { "git", "worktree", "add" }
 	for _, a in ipairs(args(path)) do
 		argv[#argv + 1] = a
 	end
-	local r = rex.exec(argv, { cwd = cwd, env = exec_env })
+	local r = run(argv, { cwd = cwd, host = host, stderr = true })
 	if not (r and r.ok) then
 		return nil, "failed", ((r and r.stderr) or ""):gsub("%s+$", "")
 	end
@@ -243,8 +312,17 @@ rex.action({
 	name = "worktrees",
 	title = "Go to Worktree…",
 	run = function(ctx)
-		local cwd = focused_cwd(ctx)
-		local worktrees = list_worktrees(cwd)
+		local host = ctx.server
+		local cwd, target_home = focused_process(ctx)
+		if not target_home then
+			if host then
+				local hr = run('printf "%s" "$HOME"', { host = host, shell = true })
+				target_home = (hr and hr.ok and hr.stdout ~= "") and hr.stdout or ""
+			else
+				target_home = home
+			end
+		end
+		local worktrees = list_worktrees(cwd, host)
 		if not worktrees then
 			rex.log("warn", "worktrees: not in a git repository (" .. tostring(cwd) .. ")")
 			return
@@ -262,7 +340,7 @@ rex.action({
 			items[#items + 1] = {
 				id = wt.path,
 				title = wt.branch,
-				subtitle = tilde(wt.path),
+				subtitle = tilde(wt.path, target_home),
 				icon = "branch",
 				detail = tabs[wt.path:match("[^/]+$")] and "open" or nil,
 			}
@@ -281,7 +359,7 @@ rex.action({
 
 		if dir == new_worktree_id then
 			local why, detail
-			dir, why, detail = add_worktree(cwd, worktrees)
+			dir, why, detail = add_worktree(cwd, worktrees, target_home, host)
 			if dir == nil then
 				if why == "failed" then
 					-- Show git's complaint (its last line, e.g. "fatal: ...") in the palette.
