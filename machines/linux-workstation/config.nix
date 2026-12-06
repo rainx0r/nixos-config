@@ -119,7 +119,50 @@ in
 
   ### Networking
   networking.hostName = "linux-workstation";
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    ensureProfiles.profiles = {
+      "10gbe-static" = {
+        connection = {
+          id = "10gbe-static";
+          type = "ethernet";
+          interface-name = "enp16s0f0";
+          autoconnect = true;
+          autoconnect-priority = 100;
+        };
+        ipv4 = {
+          method = "manual";
+          address1 = "192.168.1.226/24,192.168.1.254";
+          dns = "192.168.1.123;1.1.1.1;";
+          dns-options = "timeout:1;attempts:2;";
+        };
+        ipv6 = {
+          method = "auto";
+          ignore-auto-dns = true;
+        };
+      };
+
+      "eno1-wol" = {
+        connection = {
+          id = "eno1-wol";
+          type = "ethernet";
+          interface-name = "eno1";
+          autoconnect = true;
+          autoconnect-priority = 100;
+        };
+        ethernet = {
+          # 64 (0x40) = magic packet Wake-on-LAN in NetworkManager keyfiles
+          wake-on-lan = 64;
+        };
+        ipv4 = {
+          method = "disabled";
+        };
+        ipv6 = {
+          method = "disabled";
+        };
+      };
+    };
+  };
   networking.firewall = {
     enable = true;
     allowedTCPPorts = [ sshPort ];
