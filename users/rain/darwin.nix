@@ -92,12 +92,9 @@
       # Essentials
       "Things 3" = 904280696;
       "XCode" = 497799835;
-      # Design
-      "Sketch" = 1667260533;
       # Office
       "Microsoft Word" = 462054704;
       "Microsoft Excel" = 462058435;
-      "OneDrive" = 823766827;
       "Numbers" = 361304891;
       "Keynote" = 361285480;
       "Pages" = 361309726;

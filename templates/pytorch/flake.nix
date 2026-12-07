@@ -2,7 +2,7 @@
   description = "PyTorch dev shell: C toolchain for torch.compile and triton, Python left to uv.";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
   };
 
   outputs =
