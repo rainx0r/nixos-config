@@ -158,6 +158,7 @@
       "chatgpt"
       "claude"
       "antigravity"
+      "google-gemini"
       "grok-bot"
       "grok-build-app"
     ];

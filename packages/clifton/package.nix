@@ -1,6 +1,7 @@
 {
   lib,
   fetchFromGitHub,
+  libgit2,
   openssl,
   pkg-config,
   rustPlatform,
@@ -21,7 +22,10 @@ rustPlatform.buildRustPackage rec {
   cargoHash = "sha256-p2Xtotlv+eckZiKloltpG5p6QyIKo6IGbMNrTxXcg8o=";
 
   nativeBuildInputs = [ pkg-config ];
-  buildInputs = [ openssl ];
+  buildInputs = [
+    libgit2
+    openssl
+  ];
 
   nativeInstallCheckInputs = [ versionCheckHook ];
   doInstallCheck = true;
