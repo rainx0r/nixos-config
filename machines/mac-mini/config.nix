@@ -1,5 +1,13 @@
-{ pkgs, pkgs-unstable, ... }:
+{ lib, pkgs, pkgs-unstable, ... }:
 
+let
+  authorizedKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHRHH7u+Q8iK3E/jYz97Nmb8w8rI4g8O0D9KX6EW4ACC rain@macbook"
+  ];
+  authorizedKeysFile = pkgs.writeText "rain-authorized-keys" (
+    lib.concatStringsSep "\n" authorizedKeys + "\n"
+  );
+in
 {
   system.stateVersion = 5;
 
@@ -44,6 +52,9 @@
   power.restartAfterPowerFailure = true;
   power.restartAfterFreeze = true;
 
+  system.defaults.SoftwareUpdate = {
+    AutomaticallyInstallMacOSUpdates = false;
+  };
   system.defaults.loginwindow = {
     autoLoginUser = "rain";
     SleepDisabled = true;
@@ -51,6 +62,17 @@
   system.defaults.screensaver = {
     askForPassword = true;
     askForPasswordDelay = 0;
+  };
+  launchd.daemons.caffeinate = {
+    serviceConfig = {
+      ProgramArguments = [
+        "/usr/bin/caffeinate"
+        "-s"
+        "-i"
+      ];
+      RunAtLoad = true;
+      KeepAlive = true;
+    };
   };
   launchd.user.agents.lockAfterAutologin = {
     script = ''
@@ -82,9 +104,11 @@
         /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp "$bin" || true
       fi
     done
+    # Keep a regular (non-symlink) break-glass authorized_keys copy on the Data
+    # volume so key-based SSH still works if a macOS update breaks /nix or /etc/ssh/sshd_config.d.
+    /usr/bin/install -d -m 700 -o rain -g staff /Users/rain/.ssh
+    /usr/bin/install -m 600 -o rain -g staff ${authorizedKeysFile} /Users/rain/.ssh/authorized_keys
   '';
 
-  users.users.rain.openssh.authorizedKeys.keys = [
-    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHRHH7u+Q8iK3E/jYz97Nmb8w8rI4g8O0D9KX6EW4ACC rain@macbook"
-  ];
+  users.users.rain.openssh.authorizedKeys.keys = authorizedKeys;
 }

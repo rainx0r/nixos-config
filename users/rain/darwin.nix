@@ -38,7 +38,6 @@
           ApplePressAndHoldEnabled = false;
         };
       };
-      SoftwareUpdate.AutomaticallyInstallMacOSUpdates = true;
       CustomSystemPreferences = {
         "/Library/Preferences/com.apple.SoftwareUpdate" = {
           AutomaticCheckEnabled = true;
