@@ -449,12 +449,13 @@
     shell = pkgs.zsh;
   };
 
-  # HACK: remove once PR #1789 lands and switch
-  # the lzt1008/powerflow brew entry to `{ name = "lzt1008/powerflow"; trusted = true; }`.
-  system.activationScripts.preActivation.text = lib.mkAfter ''
-    if [ -x ${config.homebrew.prefix}/bin/brew ]; then
-      sudo --user=rain --set-home \
-        ${config.homebrew.prefix}/bin/brew trust --tap lzt1008/powerflow >/dev/null 2>&1 || true
-    fi
+  # Suppress the macOS 27.3+ System & App Protection Override Live Activity pill
+  system.activationScripts.postActivation.text = lib.mkAfter ''
+    sudo --user=${config.system.primaryUser} --set-home \
+      /usr/bin/defaults write com.apple.liveactivitiesd AppAuthorizationRecords \
+      -dict-add com.apple.accessibility.AXVisualSupportAgent -int 0
+    sudo --user=${config.system.primaryUser} --set-home \
+      /usr/bin/defaults -currentHost write com.apple.accessibility.AXVisualSupportAgent \
+      "NSStatusItem VisibleCC Item-0" -bool false
   '';
 }
