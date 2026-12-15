@@ -1,0 +1,1 @@
+- When running `rex` commands, always set `BypassSandbox: true` directly. Do not provide an explicit tab / pane title, leave it blank.

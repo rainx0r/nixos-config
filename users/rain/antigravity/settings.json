@@ -6,9 +6,7 @@
       "read_file(/etc/profiles/per-user/rain)",
       "read_file(/run/current-system)",
       "read_file(/nix)",
-      "command(rex)",
-      "read_file(/Users/rain/Library/Application Support/com.superlogical.rex)",
-      "write_file(/Users/rain/Library/Application Support/rex)"
+      "command(rex)"
     ]
   },
   "title": {
