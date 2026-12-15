@@ -1,8 +1,10 @@
 {
   "allowNonWorkspaceAccess": true,
+  "enableTerminalSandbox": false,
   "permissions": {
     "allow": [
-      "mcp(notion/*)"
+      "mcp(notion/*)",
+      "command(rex)"
     ]
   },
   "title": {
