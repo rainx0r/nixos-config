@@ -214,6 +214,8 @@
         alt-tab = "workspace-back-and-forth";
         alt-shift-tab = "move-workspace-to-monitor --wrap-around next";
         alt-shift-semicolon = "mode service";
+        alt-z = "fullscreen";
+        alt-shift-z = "fullscreen --no-outer-gaps";
       };
       mode.service.binding = {
         esc = [
@@ -424,17 +426,23 @@
           "if" = {
             app-id = "com.valvesoftware.steam";
           };
-          run = [ "move-node-to-workspace G" ];
+          run = [ "move-node-to-workspace M" ];
         }
         {
           "if" = {
             app-id = "net.battle.app";
           };
-          run = [ "move-node-to-workspace G" ];
+          run = [ "move-node-to-workspace M" ];
         }
         {
           "if" = {
             app-id = "com.overwolf.curseforge";
+          };
+          run = [ "move-node-to-workspace M" ];
+        }
+        {
+          "if" = {
+            app-id = "com.blizzard.worldofwarcraft";
           };
           run = [ "move-node-to-workspace G" ];
         }
