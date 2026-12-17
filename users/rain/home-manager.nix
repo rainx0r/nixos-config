@@ -4,11 +4,13 @@
   pkgs,
   inputs,
   pkgs-unstable,
+  currentSystemName,
   ...
 }:
 
 let
   isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  isMacbook = currentSystemName != "mac-mini";
 in
 {
   imports = [
@@ -76,7 +78,7 @@ in
   };
 
   home.activation = {
-    linkZedIntoApplications = lib.mkIf isDarwin (
+    linkZedIntoApplications = lib.mkIf (isDarwin && isMacbook) (
       lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         mkdir -p "$HOME/Applications"
         ln -sfn "${pkgs-unstable.zed-editor}/Applications/Zed.app" "$HOME/Applications/Zed.app"
@@ -95,7 +97,7 @@ in
         chmod 644 "$target"
       fi
     '';
-    writeKarabinerConfig = lib.mkIf isDarwin (
+    writeKarabinerConfig = lib.mkIf (isDarwin && isMacbook) (
       lib.hm.dag.entryAfter [ "linkGeneration" ] ''
         target="${config.xdg.configHome}/karabiner/karabiner.json"
         mkdir -p "$(dirname "$target")"
@@ -408,7 +410,16 @@ in
   home.file.".claude/skills/hunk-extensions".source =
     "${config.programs.hunk.package}/skills/hunk-extensions";
   home.file.".gemini/antigravity-cli/keybindings.json".source = ./antigravity/keybindings.json;
-  home.file.".gemini/config/GEMINI.md".source = ./antigravity/GEMINI.md;
+  home.file.".gemini/config/GEMINI.md".text =
+    builtins.readFile ./antigravity/GEMINI.md
+    + lib.optionalString (!isMacbook) ''
+      - Put large scratch data (e.g., ML checkpoints, downloaded run artifacts, or experiment outputs) in a descriptive subdirectory under `/Volumes/DAS 3/Scratch/` rather than on the internal SSD.
+    '';
+  home.file.".codex/AGENTS.md" = lib.mkIf (!isMacbook) {
+    text = ''
+      - Put large scratch data (e.g., ML checkpoints, downloaded run artifacts, or experiment outputs) in a descriptive subdirectory under `/Volumes/DAS 3/Scratch/` rather than on the internal SSD.
+    '';
+  };
   home.file.".gemini/antigravity-cli/title.sh" = {
     source = ./antigravity/title.sh;
     executable = true;
@@ -459,7 +470,7 @@ in
   };
 
   programs.zed-editor = {
-    enable = true;
+    enable = isMacbook;
     package = pkgs-unstable.zed-editor;
     extraPackages = with pkgs-unstable; [
       nixd

@@ -3,9 +3,13 @@
   # pkgs-unstable,
   config,
   lib,
+  currentSystemName,
   ...
 }:
 
+let
+  isMacbook = currentSystemName != "mac-mini";
+in
 {
   system = {
     stateVersion = 5;
@@ -50,22 +54,30 @@
           AutoUpdate = true;
         };
       };
-      dock.persistent-apps = [
-        { app = "/System/Cryptexes/App/System/Applications/Safari.app/"; }
-        { app = "/Applications/Rex.app/"; }
-        # { app = "${pkgs-unstable.zed-editor}/Applications/Zed.app/"; }
-        # { app = "/Applications/Claude.app/"; }
-        # { app = "/Applications/Antigravity.app/"; }
-        # { app = "/Applications/Zotero.app/"; }
-        { app = "/Applications/Notion.app/"; }
-        { app = "/Applications/Things3.app/"; }
-        { app = "/System/Applications/Calendar.app/"; }
-        { app = "/Applications/Discord.app/"; }
-        { app = "/Applications/Slack.app/"; }
-        # { app = "/Applications/Grok Bot.app/"; }
-        { app = "/System/Applications/Mail.app/"; }
-        { app = "/System/Applications/Music.app/"; }
-      ];
+      dock.persistent-apps =
+        if isMacbook then
+          [
+            { app = "/System/Cryptexes/App/System/Applications/Safari.app/"; }
+            { app = "/Applications/Rex.app/"; }
+            # { app = "${pkgs-unstable.zed-editor}/Applications/Zed.app/"; }
+            # { app = "/Applications/Claude.app/"; }
+            # { app = "/Applications/Antigravity.app/"; }
+            # { app = "/Applications/Zotero.app/"; }
+            { app = "/Applications/Notion.app/"; }
+            { app = "/Applications/Things3.app/"; }
+            { app = "/System/Applications/Calendar.app/"; }
+            { app = "/Applications/Discord.app/"; }
+            { app = "/Applications/Slack.app/"; }
+            # { app = "/Applications/Grok Bot.app/"; }
+            { app = "/System/Applications/Mail.app/"; }
+            { app = "/System/Applications/Music.app/"; }
+          ]
+        else
+          [
+            { app = "/System/Cryptexes/App/System/Applications/Safari.app/"; }
+            { app = "/Applications/Rex.app/"; }
+            { app = "/Applications/OrbStack.app/"; }
+          ];
     };
   };
 
@@ -85,11 +97,21 @@
     onActivation.extraFlags = [ "--force-cleanup" ];
     brews = [
       "mas"
+    ]
+    ++ lib.optionals isMacbook [
       "ghidra"
     ];
     masApps = {
       # Essentials
       "Things 3" = 904280696;
+      # Safari extensions
+      "SponsorBlock for Safari" = 1573461917;
+      "Userscripts" = 1463298887;
+      "Vimlike" = 1584519802;
+      "uBlock Origin Lite" = 6745342698;
+    }
+    // lib.optionalAttrs isMacbook {
+      # Dev
       "XCode" = 497799835;
       # Office
       "Microsoft Word" = 462054704;
@@ -97,11 +119,6 @@
       "Numbers" = 361304891;
       "Keynote" = 361285480;
       "Pages" = 361309726;
-      # Safari extensions
-      "SponsorBlock for Safari" = 1573461917;
-      "Userscripts" = 1463298887;
-      "Vimlike" = 1584519802;
-      "uBlock Origin Lite" = 6745342698;
       # Music
       "Logic Pro" = 634148309;
       "forScore" = 363738376;
@@ -122,8 +139,21 @@
     };
     casks = [
       "orbstack"
-      # work
       "ghostty"
+      # browsers
+      "firefox"
+      "google-chrome"
+      # utils
+      "unnaturalscrollwheels"
+      "mullvad-vpn"
+      # ai
+      "chatgpt"
+      "claude"
+      "antigravity"
+      "grok-bot"
+    ]
+    ++ lib.optionals isMacbook [
+      # work
       "zotero"
       "figma"
       "paper-design"
@@ -143,22 +173,13 @@
       # games
       "steam"
       "battle-net"
-      # browsers
-      "firefox"
-      "google-chrome"
       # utils
       "blackhole-2ch"
-      "unnaturalscrollwheels"
       "karabiner-elements"
       "logitech-g-hub"
       "logi-options+"
-      "mullvad-vpn"
       # ai
-      "chatgpt"
-      "claude"
-      "antigravity"
       "google-gemini"
-      "grok-bot"
       "grok-build-app"
     ];
   };

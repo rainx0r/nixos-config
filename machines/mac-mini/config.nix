@@ -1,4 +1,9 @@
-{ lib, pkgs, pkgs-unstable, ... }:
+{
+  lib,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 
 let
   authorizedKeys = [
@@ -104,10 +109,23 @@ in
         /usr/libexec/ApplicationFirewall/socketfilterfw --unblockapp "$bin" || true
       fi
     done
-    # Keep a regular (non-symlink) break-glass authorized_keys copy on the Data
-    # volume so key-based SSH still works if a macOS update breaks /nix or /etc/ssh/sshd_config.d.
+
+    # Keep a regular authorized_keys copy
     /usr/bin/install -d -m 700 -o rain -g staff /Users/rain/.ssh
     /usr/bin/install -m 600 -o rain -g staff ${authorizedKeysFile} /Users/rain/.ssh/authorized_keys
+
+    # Symlink ~/Datasets to DAS 2.
+    if [ -d "/Volumes/DAS 2" ]; then
+      /usr/bin/install -d -m 755 -o rain -g staff "/Volumes/DAS 2/Datasets"
+      if [ ! -e "/Users/rain/Datasets" ] || [ -L "/Users/rain/Datasets" ]; then
+        /bin/ln -sfn "/Volumes/DAS 2/Datasets" "/Users/rain/Datasets"
+        /usr/sbin/chown -h rain:staff "/Users/rain/Datasets"
+      fi
+    fi
+    # Create DAS 3 scratch dir.
+    if [ -d "/Volumes/DAS 3" ]; then
+      /usr/bin/install -d -m 755 -o rain -g staff "/Volumes/DAS 3/Scratch"
+    fi
   '';
 
   users.users.rain.openssh.authorizedKeys.keys = authorizedKeys;
