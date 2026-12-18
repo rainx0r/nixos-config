@@ -180,13 +180,84 @@ rex.bind("cmd+g", "sessionizer")
 -- Working directory of the focused pane's foreground program (the shell, or
 -- e.g. nvim), like tmux's pane_current_path. Rex's own `pwd` needs the shell
 -- to report its directory, which this zsh setup doesn't.
+local function process_cwd(p)
+	if not p then
+		return nil
+	end
+	if p.foreground and p.foreground.cwd then
+		return p.foreground.cwd
+	end
+	for _, a in ipairs(p.ancestors or {}) do
+		if a.cwd then
+			return a.cwd
+		end
+	end
+	return p.child and p.child.cwd or nil
+end
+
 local function focused_process(ctx)
 	local p = ctx.block_id and rex.block.call(terminal, "process", { block_id = ctx.block_id })
 	if not p then
 		return nil, nil
 	end
-	local cwd = (p.foreground and p.foreground.cwd) or (p.child and p.child.cwd)
-	return cwd, p.home
+	return process_cwd(p), p.home
+end
+
+-- Return the worktree path containing `dir` (longest match wins, in case one
+-- worktree lives inside another).
+local function worktree_for_path(dir, worktrees)
+	if not dir then
+		return nil
+	end
+	dir = dir:gsub("/+$", "")
+	local best, best_len
+	for _, wt in ipairs(worktrees) do
+		local root = wt.path:gsub("/+$", "")
+		if (dir == root or dir:sub(1, #root + 1) == root .. "/") and (not best_len or #root > best_len) then
+			best, best_len = wt.path, #root
+		end
+	end
+	return best
+end
+
+-- Find which worktree (if any) a window is in, preferring its focused terminal
+-- pane and falling back to its other terminal panes.
+local function window_worktree(w, worktrees, known_cwds)
+	local blocks, seen = {}, {}
+	local function check(block_id)
+		if not block_id or seen[block_id] then
+			return nil
+		end
+		seen[block_id] = true
+		local dir = known_cwds[block_id]
+		if dir == nil then
+			dir = process_cwd(rex.block.call(terminal, "process", { block_id = block_id }))
+		end
+		return worktree_for_path(dir, worktrees)
+	end
+
+	for _, layer in ipairs(w.layers or {}) do
+		for _, b in ipairs(layer.blocks or {}) do
+			if b.creator_name == terminal and b.block_id then
+				if b.block_id == w.focused_block_id then
+					local wt = check(b.block_id)
+					if wt then
+						return wt
+					end
+				else
+					blocks[#blocks + 1] = b.block_id
+				end
+			end
+		end
+	end
+
+	for _, block_id in ipairs(blocks) do
+		local wt = check(block_id)
+		if wt then
+			return wt
+		end
+	end
+	return nil
 end
 
 -- `git worktree list --porcelain`, without bare entries, as { path, branch }.
@@ -328,11 +399,18 @@ rex.action({
 			return
 		end
 
-		-- Worktrees of one repo are siblings with distinct names, so a tab labelled
-		-- with the folder name is that worktree's tab.
+		-- Match existing tabs by their panes' working directories against the
+		-- repo's worktree paths, so tabs don't need custom names.
+		local known_cwds = {}
+		if ctx.block_id and cwd then
+			known_cwds[ctx.block_id] = cwd
+		end
 		local tabs = {}
 		for _, w in ipairs((rex.session.view({}) or {}).windows or {}) do
-			tabs[w.label] = w.window_id
+			local wt_path = window_worktree(w, worktrees, known_cwds)
+			if wt_path and not tabs[wt_path] then
+				tabs[wt_path] = w.window_id
+			end
 		end
 
 		local items = {}
@@ -342,7 +420,7 @@ rex.action({
 				title = wt.branch,
 				subtitle = tilde(wt.path, target_home),
 				icon = "branch",
-				detail = tabs[wt.path:match("[^/]+$")] and "open" or nil,
+				detail = tabs[wt.path] and "open" or nil,
 			}
 		end
 
@@ -373,15 +451,13 @@ rex.action({
 			end
 		end
 
-		local label = dir:match("[^/]+$")
-		local window = tabs[label]
+		local window = tabs[dir]
 		if not window then
 			local created, err = rex.session.new_window({
-				window_label = label,
 				layout = rex.layout.block({ flavor = shell_flavor, options = { cwd = dir } }),
 			})
 			if not created then
-				rex.log("warn", "worktrees: couldn't open " .. label .. ": " .. tostring(err))
+				rex.log("warn", "worktrees: couldn't open " .. dir .. ": " .. tostring(err))
 				return
 			end
 			window = created.window_id
