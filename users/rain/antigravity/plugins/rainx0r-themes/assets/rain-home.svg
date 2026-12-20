@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0A1A20" stop-opacity="0.72"/>
+      <stop offset="48%" stop-color="#050C0F" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#020304" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="mistGlow" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#00C2FF" stop-opacity="0.14"/>
+      <stop offset="55%" stop-color="#0081CC" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#020304" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5C808A" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#66E6FF" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="gMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0081CC" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#00C2FF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#B3F2FF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="gMidMint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00C2FF" stop-opacity="0"/>
+      <stop offset="75%" stop-color="#66E6FF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#A3FFF0" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="gNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00C2FF" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#66E6FF" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#F8FBFC" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="gNearMint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#00FFBF" stop-opacity="0"/>
+      <stop offset="70%" stop-color="#A3FFF0" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F8FBFC" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <style>
+    @keyframes rainFar {
+      from { transform: translateY(0px); }
+      to { transform: translateY(1000px); }
+    }
+    @keyframes rainMid {
+      from { transform: translateY(0px); }
+      to { transform: translateY(1000px); }
+    }
+    @keyframes rainNear {
+      from { transform: translateY(0px); }
+      to { transform: translateY(1000px); }
+    }
+    .far { animation: rainFar 3.4s linear infinite; }
+    .mid { animation: rainMid 2.1s linear infinite; }
+    .near { animation: rainNear 1.35s linear infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .far, .mid, .near { animation: none; }
+    }
+  </style>
+  <rect width="1600" height="1000" fill="#020304"/>
+  <rect width="1600" height="1000" fill="url(#skyGlow)"/>
+  <ellipse cx="800" cy="120" rx="760" ry="340" fill="url(#mistGlow)"/>
+  <g transform="rotate(11 800 500)">
+    <g class="far">
+      <rect x="1084.4" y="25.0" width="0.89" height="35.7" rx="0.44" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="1084.4" y="-975.0" width="0.89" height="35.7" rx="0.44" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="984.6" y="31.8" width="0.89" height="30.6" rx="0.45" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="984.6" y="-968.2" width="0.89" height="30.6" rx="0.45" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1240.7" y="701.3" width="0.98" height="39.7" rx="0.49" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1240.7" y="-298.7" width="0.98" height="39.7" rx="0.49" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1328.0" y="159.7" width="0.91" height="39.8" rx="0.46" fill="url(#gFar)" opacity="0.17"/>
+      <rect x="1328.0" y="-840.3" width="0.91" height="39.8" rx="0.46" fill="url(#gFar)" opacity="0.17"/>
+      <rect x="-11.5" y="379.9" width="0.94" height="38.1" rx="0.47" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="-11.5" y="-620.1" width="0.94" height="38.1" rx="0.47" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1268.7" y="536.2" width="0.95" height="55.2" rx="0.48" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1268.7" y="-463.8" width="0.95" height="55.2" rx="0.48" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="957.8" y="704.6" width="0.89" height="29.3" rx="0.45" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="957.8" y="-295.4" width="0.89" height="29.3" rx="0.45" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1524.8" y="866.5" width="0.98" height="38.6" rx="0.49" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="1524.8" y="-133.5" width="0.98" height="38.6" rx="0.49" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="535.2" y="209.5" width="1.17" height="35.5" rx="0.59" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="535.2" y="-790.5" width="1.17" height="35.5" rx="0.59" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="869.6" y="244.8" width="0.91" height="40.9" rx="0.45" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="869.6" y="-755.2" width="0.91" height="40.9" rx="0.45" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="1176.6" y="842.9" width="0.89" height="49.7" rx="0.45" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="1176.6" y="-157.1" width="0.89" height="49.7" rx="0.45" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="598.4" y="66.2" width="1.03" height="53.6" rx="0.51" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="598.4" y="-933.8" width="1.03" height="53.6" rx="0.51" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="1117.1" y="395.6" width="0.98" height="53.6" rx="0.49" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1117.1" y="-604.4" width="0.98" height="53.6" rx="0.49" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1299.8" y="539.0" width="0.97" height="48.9" rx="0.49" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1299.8" y="-461.0" width="0.97" height="48.9" rx="0.49" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="227.4" y="997.5" width="0.84" height="42.3" rx="0.42" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="227.4" y="-2.5" width="0.84" height="42.3" rx="0.42" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="91.8" y="160.0" width="1.04" height="47.1" rx="0.52" fill="url(#gFar)" opacity="0.19"/>
+      <rect x="91.8" y="-840.0" width="1.04" height="47.1" rx="0.52" fill="url(#gFar)" opacity="0.19"/>
+      <rect x="859.4" y="971.1" width="0.80" height="52.1" rx="0.40" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="859.4" y="-28.9" width="0.80" height="52.1" rx="0.40" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="1347.9" y="340.2" width="0.86" height="36.2" rx="0.43" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="1347.9" y="-659.8" width="0.86" height="36.2" rx="0.43" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="1762.7" y="762.0" width="0.84" height="42.2" rx="0.42" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="1762.7" y="-238.0" width="0.84" height="42.2" rx="0.42" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="91.8" y="762.5" width="1.11" height="43.1" rx="0.56" fill="url(#gFar)" opacity="0.21"/>
+      <rect x="91.8" y="-237.5" width="1.11" height="43.1" rx="0.56" fill="url(#gFar)" opacity="0.21"/>
+      <rect x="1001.8" y="488.6" width="0.95" height="31.1" rx="0.47" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="1001.8" y="-511.4" width="0.95" height="31.1" rx="0.47" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="268.5" y="240.9" width="0.83" height="43.9" rx="0.42" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="268.5" y="-759.1" width="0.83" height="43.9" rx="0.42" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="1775.1" y="532.7" width="1.06" height="31.5" rx="0.53" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="1775.1" y="-467.3" width="1.06" height="31.5" rx="0.53" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="320.7" y="872.4" width="0.88" height="39.8" rx="0.44" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="320.7" y="-127.6" width="0.88" height="39.8" rx="0.44" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1234.4" y="399.0" width="0.95" height="46.8" rx="0.47" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="1234.4" y="-601.0" width="0.95" height="46.8" rx="0.47" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="26.8" y="224.7" width="1.04" height="37.5" rx="0.52" fill="url(#gFar)" opacity="0.17"/>
+      <rect x="26.8" y="-775.3" width="1.04" height="37.5" rx="0.52" fill="url(#gFar)" opacity="0.17"/>
+      <rect x="-205.3" y="707.8" width="0.83" height="29.6" rx="0.41" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="-205.3" y="-292.2" width="0.83" height="29.6" rx="0.41" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="-75.5" y="238.0" width="0.89" height="46.7" rx="0.44" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="-75.5" y="-762.0" width="0.89" height="46.7" rx="0.44" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="275.7" y="473.0" width="0.84" height="39.4" rx="0.42" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="275.7" y="-527.0" width="0.84" height="39.4" rx="0.42" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="644.1" y="467.0" width="1.07" height="48.4" rx="0.53" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="644.1" y="-533.0" width="1.07" height="48.4" rx="0.53" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="-96.4" y="728.2" width="0.84" height="50.4" rx="0.42" fill="url(#gFar)" opacity="0.17"/>
+      <rect x="-96.4" y="-271.8" width="0.84" height="50.4" rx="0.42" fill="url(#gFar)" opacity="0.17"/>
+      <rect x="66.0" y="183.5" width="1.15" height="41.0" rx="0.57" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="66.0" y="-816.5" width="1.15" height="41.0" rx="0.57" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="-116.8" y="999.3" width="1.19" height="51.4" rx="0.59" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="-116.8" y="-0.7" width="1.19" height="51.4" rx="0.59" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="119.3" y="485.6" width="0.96" height="34.0" rx="0.48" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="119.3" y="-514.4" width="0.96" height="34.0" rx="0.48" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="-215.6" y="390.4" width="1.11" height="53.9" rx="0.56" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="-215.6" y="-609.6" width="1.11" height="53.9" rx="0.56" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="95.8" y="296.7" width="1.03" height="55.1" rx="0.52" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="95.8" y="-703.3" width="1.03" height="55.1" rx="0.52" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="-103.4" y="584.2" width="1.14" height="42.1" rx="0.57" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="-103.4" y="-415.8" width="1.14" height="42.1" rx="0.57" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="1516.7" y="68.5" width="1.14" height="29.9" rx="0.57" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="1516.7" y="-931.5" width="1.14" height="29.9" rx="0.57" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="961.0" y="39.7" width="1.06" height="30.3" rx="0.53" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="961.0" y="-960.3" width="1.06" height="30.3" rx="0.53" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1686.8" y="204.3" width="0.90" height="48.1" rx="0.45" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="1686.8" y="-795.7" width="0.90" height="48.1" rx="0.45" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="712.7" y="929.0" width="0.80" height="54.2" rx="0.40" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="712.7" y="-71.0" width="0.80" height="54.2" rx="0.40" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="-70.5" y="213.2" width="1.17" height="35.4" rx="0.59" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="-70.5" y="-786.8" width="1.17" height="35.4" rx="0.59" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="533.8" y="157.7" width="1.08" height="51.3" rx="0.54" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="533.8" y="-842.3" width="1.08" height="51.3" rx="0.54" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="1142.4" y="554.6" width="0.84" height="54.1" rx="0.42" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="1142.4" y="-445.4" width="0.84" height="54.1" rx="0.42" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="15.5" y="107.0" width="0.91" height="43.5" rx="0.45" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="15.5" y="-893.0" width="0.91" height="43.5" rx="0.45" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="195.3" y="634.2" width="1.00" height="35.4" rx="0.50" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="195.3" y="-365.8" width="1.00" height="35.4" rx="0.50" fill="url(#gFar)" opacity="0.27"/>
+      <rect x="-31.7" y="423.6" width="0.80" height="35.7" rx="0.40" fill="url(#gFar)" opacity="0.25"/>
+      <rect x="-31.7" y="-576.4" width="0.80" height="35.7" rx="0.40" fill="url(#gFar)" opacity="0.25"/>
+      <rect x="109.6" y="441.8" width="1.02" height="47.8" rx="0.51" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="109.6" y="-558.2" width="1.02" height="47.8" rx="0.51" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="893.0" y="834.6" width="0.86" height="44.3" rx="0.43" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="893.0" y="-165.4" width="0.86" height="44.3" rx="0.43" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="523.9" y="933.1" width="0.82" height="55.2" rx="0.41" fill="url(#gFar)" opacity="0.19"/>
+      <rect x="523.9" y="-66.9" width="0.82" height="55.2" rx="0.41" fill="url(#gFar)" opacity="0.19"/>
+      <rect x="1140.5" y="353.7" width="1.15" height="43.7" rx="0.57" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="1140.5" y="-646.3" width="1.15" height="43.7" rx="0.57" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="1668.6" y="236.7" width="1.12" height="32.6" rx="0.56" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="1668.6" y="-763.3" width="1.12" height="32.6" rx="0.56" fill="url(#gFar)" opacity="0.16"/>
+      <rect x="-169.4" y="736.6" width="1.17" height="37.3" rx="0.59" fill="url(#gFar)" opacity="0.25"/>
+      <rect x="-169.4" y="-263.4" width="1.17" height="37.3" rx="0.59" fill="url(#gFar)" opacity="0.25"/>
+      <rect x="324.3" y="787.4" width="1.15" height="31.0" rx="0.57" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="324.3" y="-212.6" width="1.15" height="31.0" rx="0.57" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="187.1" y="918.5" width="1.13" height="37.8" rx="0.56" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="187.1" y="-81.5" width="1.13" height="37.8" rx="0.56" fill="url(#gFar)" opacity="0.26"/>
+      <rect x="-171.7" y="193.1" width="1.15" height="37.2" rx="0.57" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="-171.7" y="-806.9" width="1.15" height="37.2" rx="0.57" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="496.3" y="509.4" width="1.14" height="47.0" rx="0.57" fill="url(#gFar)" opacity="0.19"/>
+      <rect x="496.3" y="-490.6" width="1.14" height="47.0" rx="0.57" fill="url(#gFar)" opacity="0.19"/>
+      <rect x="15.3" y="970.4" width="1.19" height="33.0" rx="0.59" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="15.3" y="-29.6" width="1.19" height="33.0" rx="0.59" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="997.0" y="345.7" width="0.97" height="50.0" rx="0.49" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="997.0" y="-654.3" width="0.97" height="50.0" rx="0.49" fill="url(#gFar)" opacity="0.28"/>
+      <rect x="565.8" y="576.6" width="1.08" height="35.1" rx="0.54" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="565.8" y="-423.4" width="1.08" height="35.1" rx="0.54" fill="url(#gFar)" opacity="0.14"/>
+      <rect x="523.0" y="70.0" width="0.93" height="46.6" rx="0.47" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="523.0" y="-930.0" width="0.93" height="46.6" rx="0.47" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1248.3" y="300.3" width="0.96" height="36.7" rx="0.48" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="1248.3" y="-699.7" width="0.96" height="36.7" rx="0.48" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="911.0" y="191.8" width="0.95" height="46.6" rx="0.48" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="911.0" y="-808.2" width="0.95" height="46.6" rx="0.48" fill="url(#gFar)" opacity="0.24"/>
+      <rect x="1035.7" y="300.9" width="0.80" height="43.3" rx="0.40" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1035.7" y="-699.1" width="0.80" height="43.3" rx="0.40" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1382.9" y="606.7" width="0.98" height="37.0" rx="0.49" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="1382.9" y="-393.3" width="0.98" height="37.0" rx="0.49" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="1399.2" y="959.8" width="1.06" height="48.6" rx="0.53" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1399.2" y="-40.2" width="1.06" height="48.6" rx="0.53" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="-29.5" y="952.0" width="0.92" height="34.6" rx="0.46" fill="url(#gFar)" opacity="0.25"/>
+      <rect x="-29.5" y="-48.0" width="0.92" height="34.6" rx="0.46" fill="url(#gFar)" opacity="0.25"/>
+      <rect x="-170.2" y="244.8" width="1.14" height="41.3" rx="0.57" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="-170.2" y="-755.2" width="1.14" height="41.3" rx="0.57" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="1587.7" y="575.7" width="0.95" height="48.1" rx="0.48" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="1587.7" y="-424.3" width="0.95" height="48.1" rx="0.48" fill="url(#gFar)" opacity="0.20"/>
+      <rect x="1118.4" y="5.5" width="1.11" height="49.0" rx="0.55" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="1118.4" y="-994.5" width="1.11" height="49.0" rx="0.55" fill="url(#gFar)" opacity="0.15"/>
+      <rect x="226.4" y="804.1" width="0.99" height="47.5" rx="0.49" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="226.4" y="-195.9" width="0.99" height="47.5" rx="0.49" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="711.2" y="801.4" width="1.20" height="46.7" rx="0.60" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="711.2" y="-198.6" width="1.20" height="46.7" rx="0.60" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1029.8" y="719.3" width="1.13" height="42.1" rx="0.57" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1029.8" y="-280.7" width="1.13" height="42.1" rx="0.57" fill="url(#gFar)" opacity="0.22"/>
+      <rect x="1297.1" y="474.7" width="0.90" height="35.3" rx="0.45" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="1297.1" y="-525.3" width="0.90" height="35.3" rx="0.45" fill="url(#gFar)" opacity="0.23"/>
+      <rect x="1058.6" y="274.6" width="0.91" height="30.2" rx="0.46" fill="url(#gFar)" opacity="0.18"/>
+      <rect x="1058.6" y="-725.4" width="0.91" height="30.2" rx="0.46" fill="url(#gFar)" opacity="0.18"/>
+    </g>
+    <g class="mid">
+      <rect x="1601.8" y="80.6" width="1.33" height="62.5" rx="0.66" fill="url(#gMid)" opacity="0.32"/>
+      <rect x="1601.8" y="-919.4" width="1.33" height="62.5" rx="0.66" fill="url(#gMid)" opacity="0.32"/>
+      <rect x="-89.0" y="407.6" width="1.35" height="82.1" rx="0.67" fill="url(#gMidMint)" opacity="0.33"/>
+      <rect x="-89.0" y="-592.4" width="1.35" height="82.1" rx="0.67" fill="url(#gMidMint)" opacity="0.33"/>
+      <rect x="574.5" y="769.8" width="1.11" height="102.3" rx="0.56" fill="url(#gMidMint)" opacity="0.49"/>
+      <rect x="574.5" y="-230.2" width="1.11" height="102.3" rx="0.56" fill="url(#gMidMint)" opacity="0.49"/>
+      <rect x="753.0" y="942.7" width="1.33" height="69.9" rx="0.67" fill="url(#gMidMint)" opacity="0.49"/>
+      <rect x="753.0" y="-57.3" width="1.33" height="69.9" rx="0.67" fill="url(#gMidMint)" opacity="0.49"/>
+      <rect x="878.0" y="734.6" width="1.64" height="95.0" rx="0.82" fill="url(#gMidMint)" opacity="0.40"/>
+      <rect x="878.0" y="-265.4" width="1.64" height="95.0" rx="0.82" fill="url(#gMidMint)" opacity="0.40"/>
+      <rect x="669.1" y="29.0" width="1.51" height="71.8" rx="0.75" fill="url(#gMid)" opacity="0.38"/>
+      <rect x="669.1" y="-971.0" width="1.51" height="71.8" rx="0.75" fill="url(#gMid)" opacity="0.38"/>
+      <rect x="1494.6" y="919.5" width="1.42" height="104.0" rx="0.71" fill="url(#gMid)" opacity="0.50"/>
+      <rect x="1494.6" y="-80.5" width="1.42" height="104.0" rx="0.71" fill="url(#gMid)" opacity="0.50"/>
+      <rect x="-48.7" y="428.6" width="1.21" height="98.3" rx="0.60" fill="url(#gMidMint)" opacity="0.34"/>
+      <rect x="-48.7" y="-571.4" width="1.21" height="98.3" rx="0.60" fill="url(#gMidMint)" opacity="0.34"/>
+      <rect x="211.8" y="326.8" width="1.33" height="93.1" rx="0.66" fill="url(#gMidMint)" opacity="0.46"/>
+      <rect x="211.8" y="-673.2" width="1.33" height="93.1" rx="0.66" fill="url(#gMidMint)" opacity="0.46"/>
+      <rect x="294.6" y="81.9" width="1.42" height="56.0" rx="0.71" fill="url(#gMidMint)" opacity="0.52"/>
+      <rect x="294.6" y="-918.1" width="1.42" height="56.0" rx="0.71" fill="url(#gMidMint)" opacity="0.52"/>
+      <rect x="237.4" y="68.6" width="1.12" height="102.9" rx="0.56" fill="url(#gMid)" opacity="0.29"/>
+      <rect x="237.4" y="-931.4" width="1.12" height="102.9" rx="0.56" fill="url(#gMid)" opacity="0.29"/>
+      <rect x="186.7" y="20.4" width="1.18" height="62.6" rx="0.59" fill="url(#gMid)" opacity="0.44"/>
+      <rect x="186.7" y="-979.6" width="1.18" height="62.6" rx="0.59" fill="url(#gMid)" opacity="0.44"/>
+      <rect x="728.7" y="256.2" width="1.46" height="73.4" rx="0.73" fill="url(#gMid)" opacity="0.51"/>
+      <rect x="728.7" y="-743.8" width="1.46" height="73.4" rx="0.73" fill="url(#gMid)" opacity="0.51"/>
+      <rect x="1366.7" y="163.8" width="1.45" height="70.6" rx="0.72" fill="url(#gMidMint)" opacity="0.50"/>
+      <rect x="1366.7" y="-836.2" width="1.45" height="70.6" rx="0.72" fill="url(#gMidMint)" opacity="0.50"/>
+      <rect x="589.2" y="715.0" width="1.51" height="58.8" rx="0.76" fill="url(#gMid)" opacity="0.43"/>
+      <rect x="589.2" y="-285.0" width="1.51" height="58.8" rx="0.76" fill="url(#gMid)" opacity="0.43"/>
+      <rect x="1202.3" y="301.6" width="1.58" height="89.2" rx="0.79" fill="url(#gMid)" opacity="0.47"/>
+      <rect x="1202.3" y="-698.4" width="1.58" height="89.2" rx="0.79" fill="url(#gMid)" opacity="0.47"/>
+      <rect x="488.3" y="428.4" width="1.40" height="73.5" rx="0.70" fill="url(#gMidMint)" opacity="0.36"/>
+      <rect x="488.3" y="-571.6" width="1.40" height="73.5" rx="0.70" fill="url(#gMidMint)" opacity="0.36"/>
+      <rect x="1457.6" y="105.5" width="1.48" height="103.0" rx="0.74" fill="url(#gMid)" opacity="0.48"/>
+      <rect x="1457.6" y="-894.5" width="1.48" height="103.0" rx="0.74" fill="url(#gMid)" opacity="0.48"/>
+      <rect x="668.4" y="733.8" width="1.26" height="103.3" rx="0.63" fill="url(#gMidMint)" opacity="0.47"/>
+      <rect x="668.4" y="-266.2" width="1.26" height="103.3" rx="0.63" fill="url(#gMidMint)" opacity="0.47"/>
+      <rect x="728.3" y="825.7" width="1.29" height="84.6" rx="0.65" fill="url(#gMid)" opacity="0.34"/>
+      <rect x="728.3" y="-174.3" width="1.29" height="84.6" rx="0.65" fill="url(#gMid)" opacity="0.34"/>
+      <rect x="349.0" y="450.8" width="1.44" height="92.5" rx="0.72" fill="url(#gMidMint)" opacity="0.44"/>
+      <rect x="349.0" y="-549.2" width="1.44" height="92.5" rx="0.72" fill="url(#gMidMint)" opacity="0.44"/>
+      <rect x="-161.5" y="851.0" width="1.23" height="64.1" rx="0.61" fill="url(#gMidMint)" opacity="0.47"/>
+      <rect x="-161.5" y="-149.0" width="1.23" height="64.1" rx="0.61" fill="url(#gMidMint)" opacity="0.47"/>
+      <rect x="350.5" y="596.2" width="1.43" height="99.0" rx="0.72" fill="url(#gMid)" opacity="0.40"/>
+      <rect x="350.5" y="-403.8" width="1.43" height="99.0" rx="0.72" fill="url(#gMid)" opacity="0.40"/>
+      <rect x="-45.3" y="720.1" width="1.55" height="79.4" rx="0.78" fill="url(#gMidMint)" opacity="0.45"/>
+      <rect x="-45.3" y="-279.9" width="1.55" height="79.4" rx="0.78" fill="url(#gMidMint)" opacity="0.45"/>
+      <rect x="694.3" y="17.2" width="1.34" height="69.7" rx="0.67" fill="url(#gMidMint)" opacity="0.34"/>
+      <rect x="694.3" y="-982.8" width="1.34" height="69.7" rx="0.67" fill="url(#gMidMint)" opacity="0.34"/>
+      <rect x="745.5" y="530.9" width="1.55" height="76.3" rx="0.77" fill="url(#gMidMint)" opacity="0.36"/>
+      <rect x="745.5" y="-469.1" width="1.55" height="76.3" rx="0.77" fill="url(#gMidMint)" opacity="0.36"/>
+      <rect x="332.7" y="251.4" width="1.22" height="61.0" rx="0.61" fill="url(#gMid)" opacity="0.31"/>
+      <rect x="332.7" y="-748.6" width="1.22" height="61.0" rx="0.61" fill="url(#gMid)" opacity="0.31"/>
+      <rect x="170.7" y="738.6" width="1.45" height="68.8" rx="0.73" fill="url(#gMidMint)" opacity="0.46"/>
+      <rect x="170.7" y="-261.4" width="1.45" height="68.8" rx="0.73" fill="url(#gMidMint)" opacity="0.46"/>
+      <rect x="1780.2" y="832.6" width="1.32" height="69.8" rx="0.66" fill="url(#gMid)" opacity="0.35"/>
+      <rect x="1780.2" y="-167.4" width="1.32" height="69.8" rx="0.66" fill="url(#gMid)" opacity="0.35"/>
+      <rect x="339.6" y="974.3" width="1.52" height="82.7" rx="0.76" fill="url(#gMidMint)" opacity="0.31"/>
+      <rect x="339.6" y="-25.7" width="1.52" height="82.7" rx="0.76" fill="url(#gMidMint)" opacity="0.31"/>
+      <rect x="-10.7" y="12.3" width="1.39" height="69.2" rx="0.69" fill="url(#gMid)" opacity="0.36"/>
+      <rect x="-10.7" y="-987.7" width="1.39" height="69.2" rx="0.69" fill="url(#gMid)" opacity="0.36"/>
+      <rect x="295.1" y="861.7" width="1.14" height="60.7" rx="0.57" fill="url(#gMid)" opacity="0.40"/>
+      <rect x="295.1" y="-138.3" width="1.14" height="60.7" rx="0.57" fill="url(#gMid)" opacity="0.40"/>
+      <rect x="89.5" y="811.1" width="1.15" height="102.5" rx="0.58" fill="url(#gMidMint)" opacity="0.34"/>
+      <rect x="89.5" y="-188.9" width="1.15" height="102.5" rx="0.58" fill="url(#gMidMint)" opacity="0.34"/>
+      <rect x="1016.9" y="790.7" width="1.41" height="66.3" rx="0.71" fill="url(#gMidMint)" opacity="0.39"/>
+      <rect x="1016.9" y="-209.3" width="1.41" height="66.3" rx="0.71" fill="url(#gMidMint)" opacity="0.39"/>
+      <rect x="386.6" y="588.5" width="1.44" height="76.4" rx="0.72" fill="url(#gMid)" opacity="0.29"/>
+      <rect x="386.6" y="-411.5" width="1.44" height="76.4" rx="0.72" fill="url(#gMid)" opacity="0.29"/>
+      <rect x="1713.1" y="207.8" width="1.50" height="65.6" rx="0.75" fill="url(#gMid)" opacity="0.32"/>
+      <rect x="1713.1" y="-792.2" width="1.50" height="65.6" rx="0.75" fill="url(#gMid)" opacity="0.32"/>
+      <rect x="906.1" y="156.5" width="1.51" height="75.4" rx="0.76" fill="url(#gMid)" opacity="0.39"/>
+      <rect x="906.1" y="-843.5" width="1.51" height="75.4" rx="0.76" fill="url(#gMid)" opacity="0.39"/>
+      <rect x="252.2" y="707.0" width="1.37" height="90.1" rx="0.69" fill="url(#gMidMint)" opacity="0.44"/>
+      <rect x="252.2" y="-293.0" width="1.37" height="90.1" rx="0.69" fill="url(#gMidMint)" opacity="0.44"/>
+      <rect x="1387.2" y="625.1" width="1.66" height="88.1" rx="0.83" fill="url(#gMid)" opacity="0.38"/>
+      <rect x="1387.2" y="-374.9" width="1.66" height="88.1" rx="0.83" fill="url(#gMid)" opacity="0.38"/>
+      <rect x="1101.2" y="908.4" width="1.14" height="96.3" rx="0.57" fill="url(#gMidMint)" opacity="0.32"/>
+      <rect x="1101.2" y="-91.6" width="1.14" height="96.3" rx="0.57" fill="url(#gMidMint)" opacity="0.32"/>
+      <rect x="993.9" y="824.2" width="1.36" height="101.1" rx="0.68" fill="url(#gMidMint)" opacity="0.39"/>
+      <rect x="993.9" y="-175.8" width="1.36" height="101.1" rx="0.68" fill="url(#gMidMint)" opacity="0.39"/>
+      <rect x="1207.5" y="942.7" width="1.40" height="80.0" rx="0.70" fill="url(#gMid)" opacity="0.30"/>
+      <rect x="1207.5" y="-57.3" width="1.40" height="80.0" rx="0.70" fill="url(#gMid)" opacity="0.30"/>
+      <rect x="1594.4" y="734.5" width="1.12" height="85.2" rx="0.56" fill="url(#gMid)" opacity="0.33"/>
+      <rect x="1594.4" y="-265.5" width="1.12" height="85.2" rx="0.56" fill="url(#gMid)" opacity="0.33"/>
+      <rect x="1819.1" y="672.3" width="1.12" height="68.5" rx="0.56" fill="url(#gMidMint)" opacity="0.46"/>
+      <rect x="1819.1" y="-327.7" width="1.12" height="68.5" rx="0.56" fill="url(#gMidMint)" opacity="0.46"/>
+      <rect x="838.7" y="442.2" width="1.70" height="68.9" rx="0.85" fill="url(#gMidMint)" opacity="0.38"/>
+      <rect x="838.7" y="-557.8" width="1.70" height="68.9" rx="0.85" fill="url(#gMidMint)" opacity="0.38"/>
+      <rect x="1756.9" y="470.0" width="1.29" height="75.4" rx="0.65" fill="url(#gMid)" opacity="0.31"/>
+      <rect x="1756.9" y="-530.0" width="1.29" height="75.4" rx="0.65" fill="url(#gMid)" opacity="0.31"/>
+      <rect x="452.8" y="693.7" width="1.67" height="69.4" rx="0.83" fill="url(#gMid)" opacity="0.48"/>
+      <rect x="452.8" y="-306.3" width="1.67" height="69.4" rx="0.83" fill="url(#gMid)" opacity="0.48"/>
+      <rect x="707.8" y="314.5" width="1.68" height="71.2" rx="0.84" fill="url(#gMid)" opacity="0.38"/>
+      <rect x="707.8" y="-685.5" width="1.68" height="71.2" rx="0.84" fill="url(#gMid)" opacity="0.38"/>
+      <rect x="1121.6" y="542.6" width="1.21" height="75.7" rx="0.61" fill="url(#gMidMint)" opacity="0.37"/>
+      <rect x="1121.6" y="-457.4" width="1.21" height="75.7" rx="0.61" fill="url(#gMidMint)" opacity="0.37"/>
+      <rect x="1055.8" y="760.0" width="1.43" height="65.2" rx="0.71" fill="url(#gMidMint)" opacity="0.50"/>
+      <rect x="1055.8" y="-240.0" width="1.43" height="65.2" rx="0.71" fill="url(#gMidMint)" opacity="0.50"/>
+    </g>
+    <g class="near">
+      <rect x="1576.9" y="484.7" width="2.00" height="97.0" rx="1.00" fill="url(#gNear)" opacity="0.71"/>
+      <rect x="1576.9" y="-515.3" width="2.00" height="97.0" rx="1.00" fill="url(#gNear)" opacity="0.71"/>
+      <rect x="413.9" y="13.7" width="1.68" height="123.6" rx="0.84" fill="url(#gNear)" opacity="0.73"/>
+      <rect x="413.9" y="-986.3" width="1.68" height="123.6" rx="0.84" fill="url(#gNear)" opacity="0.73"/>
+      <rect x="721.4" y="117.5" width="1.90" height="153.3" rx="0.95" fill="url(#gNearMint)" opacity="0.69"/>
+      <rect x="721.4" y="-882.5" width="1.90" height="153.3" rx="0.95" fill="url(#gNearMint)" opacity="0.69"/>
+      <rect x="627.6" y="482.5" width="1.87" height="128.1" rx="0.93" fill="url(#gNear)" opacity="0.50"/>
+      <rect x="627.6" y="-517.5" width="1.87" height="128.1" rx="0.93" fill="url(#gNear)" opacity="0.50"/>
+      <rect x="1660.6" y="508.2" width="2.19" height="156.6" rx="1.10" fill="url(#gNearMint)" opacity="0.54"/>
+      <rect x="1660.6" y="-491.8" width="2.19" height="156.6" rx="1.10" fill="url(#gNearMint)" opacity="0.54"/>
+      <rect x="473.3" y="787.7" width="1.50" height="113.7" rx="0.75" fill="url(#gNearMint)" opacity="0.69"/>
+      <rect x="473.3" y="-212.3" width="1.50" height="113.7" rx="0.75" fill="url(#gNearMint)" opacity="0.69"/>
+      <rect x="1545.1" y="446.5" width="1.77" height="128.9" rx="0.88" fill="url(#gNearMint)" opacity="0.70"/>
+      <rect x="1545.1" y="-553.5" width="1.77" height="128.9" rx="0.88" fill="url(#gNearMint)" opacity="0.70"/>
+      <rect x="708.9" y="321.8" width="2.06" height="108.2" rx="1.03" fill="url(#gNear)" opacity="0.64"/>
+      <rect x="708.9" y="-678.2" width="2.06" height="108.2" rx="1.03" fill="url(#gNear)" opacity="0.64"/>
+      <rect x="1526.3" y="410.8" width="1.88" height="117.3" rx="0.94" fill="url(#gNearMint)" opacity="0.75"/>
+      <rect x="1526.3" y="-589.2" width="1.88" height="117.3" rx="0.94" fill="url(#gNearMint)" opacity="0.75"/>
+      <rect x="567.6" y="663.7" width="2.28" height="152.5" rx="1.14" fill="url(#gNear)" opacity="0.61"/>
+      <rect x="567.6" y="-336.3" width="2.28" height="152.5" rx="1.14" fill="url(#gNear)" opacity="0.61"/>
+      <rect x="37.5" y="965.4" width="1.58" height="118.2" rx="0.79" fill="url(#gNear)" opacity="0.73"/>
+      <rect x="37.5" y="-34.6" width="1.58" height="118.2" rx="0.79" fill="url(#gNear)" opacity="0.73"/>
+      <rect x="852.9" y="456.9" width="1.83" height="145.6" rx="0.91" fill="url(#gNear)" opacity="0.67"/>
+      <rect x="852.9" y="-543.1" width="1.83" height="145.6" rx="0.91" fill="url(#gNear)" opacity="0.67"/>
+      <rect x="-67.4" y="781.5" width="2.00" height="113.6" rx="1.00" fill="url(#gNear)" opacity="0.58"/>
+      <rect x="-67.4" y="-218.5" width="2.00" height="113.6" rx="1.00" fill="url(#gNear)" opacity="0.58"/>
+      <rect x="1517.6" y="852.3" width="1.80" height="155.2" rx="0.90" fill="url(#gNearMint)" opacity="0.55"/>
+      <rect x="1517.6" y="-147.7" width="1.80" height="155.2" rx="0.90" fill="url(#gNearMint)" opacity="0.55"/>
+      <rect x="1559.7" y="35.9" width="2.00" height="99.8" rx="1.00" fill="url(#gNear)" opacity="0.75"/>
+      <rect x="1559.7" y="-964.1" width="2.00" height="99.8" rx="1.00" fill="url(#gNear)" opacity="0.75"/>
+      <rect x="1303.4" y="434.0" width="2.01" height="101.9" rx="1.00" fill="url(#gNearMint)" opacity="0.74"/>
+      <rect x="1303.4" y="-566.0" width="2.01" height="101.9" rx="1.00" fill="url(#gNearMint)" opacity="0.74"/>
+      <rect x="119.4" y="299.5" width="1.76" height="97.0" rx="0.88" fill="url(#gNearMint)" opacity="0.47"/>
+      <rect x="119.4" y="-700.5" width="1.76" height="97.0" rx="0.88" fill="url(#gNearMint)" opacity="0.47"/>
+      <rect x="544.7" y="145.6" width="1.95" height="132.2" rx="0.98" fill="url(#gNear)" opacity="0.71"/>
+      <rect x="544.7" y="-854.4" width="1.95" height="132.2" rx="0.98" fill="url(#gNear)" opacity="0.71"/>
+      <rect x="137.1" y="609.5" width="2.05" height="121.8" rx="1.02" fill="url(#gNear)" opacity="0.61"/>
+      <rect x="137.1" y="-390.5" width="2.05" height="121.8" rx="1.02" fill="url(#gNear)" opacity="0.61"/>
+      <rect x="253.7" y="637.9" width="2.03" height="127.2" rx="1.02" fill="url(#gNearMint)" opacity="0.75"/>
+      <rect x="253.7" y="-362.1" width="2.03" height="127.2" rx="1.02" fill="url(#gNearMint)" opacity="0.75"/>
+      <rect x="1618.5" y="677.6" width="1.85" height="106.1" rx="0.93" fill="url(#gNearMint)" opacity="0.56"/>
+      <rect x="1618.5" y="-322.4" width="1.85" height="106.1" rx="0.93" fill="url(#gNearMint)" opacity="0.56"/>
+      <rect x="1083.4" y="424.3" width="2.18" height="112.5" rx="1.09" fill="url(#gNearMint)" opacity="0.52"/>
+      <rect x="1083.4" y="-575.7" width="2.18" height="112.5" rx="1.09" fill="url(#gNearMint)" opacity="0.52"/>
+      <rect x="1520.8" y="106.7" width="1.79" height="121.7" rx="0.89" fill="url(#gNearMint)" opacity="0.55"/>
+      <rect x="1520.8" y="-893.3" width="1.79" height="121.7" rx="0.89" fill="url(#gNearMint)" opacity="0.55"/>
+      <rect x="-175.2" y="830.0" width="1.51" height="122.7" rx="0.75" fill="url(#gNear)" opacity="0.74"/>
+      <rect x="-175.2" y="-170.0" width="1.51" height="122.7" rx="0.75" fill="url(#gNear)" opacity="0.74"/>
+      <rect x="1637.7" y="745.2" width="2.22" height="153.3" rx="1.11" fill="url(#gNear)" opacity="0.71"/>
+      <rect x="1637.7" y="-254.8" width="2.22" height="153.3" rx="1.11" fill="url(#gNear)" opacity="0.71"/>
+      <rect x="1018.4" y="352.3" width="2.00" height="139.6" rx="1.00" fill="url(#gNear)" opacity="0.67"/>
+      <rect x="1018.4" y="-647.7" width="2.00" height="139.6" rx="1.00" fill="url(#gNear)" opacity="0.67"/>
+    </g>
+  </g>
+</svg>

@@ -97,6 +97,14 @@ in
         chmod 644 "$target"
       fi
     '';
+    syncAntigravityThemes = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      target="$HOME/.gemini/config/plugins/rainx0r-themes"
+      managed="${./antigravity/plugins/rainx0r-themes}"
+      mkdir -p "$(dirname "$target")"
+      rm -rf "$target"
+      cp -R "$managed" "$target"
+      chmod -R u+w "$target"
+    '';
     writeKarabinerConfig = lib.mkIf (isDarwin && isMacbook) (
       lib.hm.dag.entryAfter [ "linkGeneration" ] ''
         target="${config.xdg.configHome}/karabiner/karabiner.json"

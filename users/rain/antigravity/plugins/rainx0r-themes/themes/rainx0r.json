@@ -1,0 +1,57 @@
+{
+  "id": "rainx0r",
+  "label": "rainx0r",
+  "mode": "dark",
+  "seeds": {
+    "background": "#020304",
+    "foreground": "#F8FBFC",
+    "primary": "#00C2FF",
+    "primaryForeground": "#020304",
+    "codeForeground": "#00C2FF",
+    "sidebar": "#020304",
+    "card": "#0A1214",
+    "homeGlow": "#00C2FF26",
+    "border": "#E8F0F31F",
+    "cardBorder": "#E8F0F333",
+    "sidebarStrong": "#020304",
+    "cardStrong": "#0A1214",
+    "borderStrong": "#3F606999",
+    "cardBorderStrong": "#5C808AA6",
+    "link": "#00FFBF",
+    "success": "#00FFBF",
+    "warning": "#FF80BB",
+    "error": "#FF1E00"
+  },
+  "syntax": {
+    "comment": "#5C808A",
+    "punctuation": "#9DB4BB",
+    "property": "#B3F2FF",
+    "deleted": "#FF1E00",
+    "inserted": "#00FFBF",
+    "tag": "#FF006A",
+    "constant": "#FF80BB",
+    "number": "#FF80BB",
+    "string": "#A3FFF0",
+    "attrName": "#B3F2FF",
+    "builtin": "#D6FEFF",
+    "operator": "#9DB4BB",
+    "variable": "#D9E5E8",
+    "attrValue": "#A3FFF0",
+    "keyword": "#0081CC",
+    "function": "#00C2FF",
+    "className": "#66E6FF",
+    "regex": "#FF006A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/rain-home.svg",
+      "rendering": "auto",
+      "opacity": 0.9
+    },
+    "chat": {
+      "src": "assets/rain-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.45
+    }
+  }
+}
