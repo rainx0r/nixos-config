@@ -98,6 +98,16 @@
         user = "rain";
         darwin = true;
       };
+      darwinConfigurations.macbook-athens = inputs.self.darwinConfigurations.macbook.extendModules {
+        modules = [
+          ({ lib, ... }: {
+            services.aerospace.settings.workspace-to-monitor-force-assignment = {
+              D = lib.mkBefore [ "^LG IPS FULLHD$" ];
+              M = lib.mkBefore [ "^LG ULTRAGEAR$" ];
+            };
+          })
+        ];
+      };
       darwinConfigurations.mac-mini = mkSystem "mac-mini" {
         system = "aarch64-darwin";
         user = "rain";
