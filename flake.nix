@@ -13,7 +13,6 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
-    nixpkgs-master.url = "github:nixos/nixpkgs";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -49,23 +48,13 @@
     inputs:
     let
       overlays = [
-        (
-          final: prev:
-          # let
-          #   pkgs-master = import inputs.nixpkgs-master {
-          #     system = prev.stdenv.hostPlatform.system;
-          #     config = {
-          #       allowUnfree = true;
-          #     };
-          #   };
-          # in
-          {
-            clifton = final.callPackage ./packages/clifton/package.nix { };
-            codex = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.codex;
-            claude-code = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.claude-code;
-            antigravity-cli = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.antigravity-cli;
-            hunk = inputs.hunk.packages.${prev.stdenv.hostPlatform.system}.default;
-          })
+        (final: prev: {
+          clifton = final.callPackage ./packages/clifton/package.nix { };
+          codex = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.codex;
+          claude-code = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.claude-code;
+          antigravity-cli = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.antigravity-cli;
+          hunk = inputs.hunk.packages.${prev.stdenv.hostPlatform.system}.default;
+        })
       ];
 
       mkSystem = import ./lib/mksystem.nix {
@@ -99,14 +88,7 @@
         darwin = true;
       };
       darwinConfigurations.macbook-athens = inputs.self.darwinConfigurations.macbook.extendModules {
-        modules = [
-          ({ lib, ... }: {
-            services.aerospace.settings.workspace-to-monitor-force-assignment = {
-              D = lib.mkBefore [ "^LG IPS FULLHD$" ];
-              M = lib.mkBefore [ "^LG ULTRAGEAR$" ];
-            };
-          })
-        ];
+        modules = [ ./machines/macbook/athens.nix ];
       };
       darwinConfigurations.mac-mini = mkSystem "mac-mini" {
         system = "aarch64-darwin";

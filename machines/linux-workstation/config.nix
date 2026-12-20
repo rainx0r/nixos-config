@@ -89,11 +89,6 @@ in
     ghostty.terminfo
     nvtopPackages.nvidia
   ];
-  # HACK: for codex desktop
-  # remove once https://github.com/openai/codex/issues/55582 is fixed
-  systemd.tmpfiles.rules = [
-    "L+ /bin/cat - - - - ${pkgs.coreutils}/bin/cat"
-  ];
 
   ### Docker
   virtualisation.docker = {
@@ -103,17 +98,6 @@ in
     package = pkgs.docker;
     daemon.settings = {
       userland-proxy = false;
-    };
-  };
-  virtualisation.oci-containers = {
-    backend = "docker";
-    containers = {
-      # colab = {
-      #   autoStart = true;
-      #   image = "us-docker.pkg.dev/colab-images/public/runtime";
-      #   ports = [ "127.0.0.1:9000:8080" ];
-      #   extraOptions = [ "--device=nvidia.com/gpu=all" ];
-      # };
     };
   };
 
