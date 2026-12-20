@@ -401,6 +401,7 @@ in
   home.file.".claude/skills/hunk-extensions".source =
     "${config.programs.hunk.package}/skills/hunk-extensions";
   home.file.".gemini/antigravity-cli/keybindings.json".source = ./antigravity/keybindings.json;
+  home.file.".gemini/antigravity-cli/themes/rainx0r.json".source = ./antigravity/themes/rainx0r.json;
   home.file.".gemini/config/GEMINI.md".text =
     builtins.readFile ./antigravity/GEMINI.md
     + lib.optionalString (!isMacbook) ''
