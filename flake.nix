@@ -53,6 +53,7 @@
           codex = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.codex;
           claude-code = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.claude-code;
           antigravity-cli = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.antigravity-cli;
+          pi-coding-agent = inputs.llm-agents.packages.${prev.stdenv.hostPlatform.system}.pi;
           hunk = inputs.hunk.packages.${prev.stdenv.hostPlatform.system}.default;
         })
       ];

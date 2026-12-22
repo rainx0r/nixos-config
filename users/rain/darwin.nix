@@ -291,8 +291,8 @@ in
           "secondary"
           "built-in.*"
         ];
-        G = "main";
-        I = "sidecar.*";
+        G = [ "main" ];
+        I = [ "sidecar.*" ];
       };
       on-window-detected = [
         {

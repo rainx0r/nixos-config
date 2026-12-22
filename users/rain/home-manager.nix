@@ -62,8 +62,9 @@ in
 
       # llm clis
       pkgs-unstable.codex
-      pkgs-unstable.antigravity-cli
       poppler-utils # codex pdf utils
+      pkgs-unstable.antigravity-cli
+      pkgs-unstable.pi-coding-agent
 
       # mlops
       clifton
