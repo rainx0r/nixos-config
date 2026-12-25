@@ -71,6 +71,7 @@ in
     ]
     ++ (lib.optionals isDarwin [
       cmake
+      xcodegen
       pkgs-unstable.obsidian
     ]);
 
