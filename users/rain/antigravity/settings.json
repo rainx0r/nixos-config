@@ -4,6 +4,7 @@
   "permissions": {
     "allow": [
       "mcp(notion/*)",
+      "mcp(paper/*)",
       "read_file(/etc/profiles/per-user/rain)",
       "read_file(/run/current-system)",
       "read_file(/nix)",
